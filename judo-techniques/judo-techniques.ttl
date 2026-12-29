@@ -1,0 +1,543 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix judo: <https://ontologies.andrefs.com/judo-techniques#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+judo:BackSacrificeThrow a rdfs:Class,
+        skos:Concept,
+        sh:NodeShape,
+        judo:TechniqueCategory ;
+    rdfs:label "Back sacrifice throw (ma-sutemi-waza)"@en ;
+    rdfs:comment "A sacrifice throw in which the attacker falls on their back, such as Tomoe-nage."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:SacrificeThrow ;
+    skos:broader judo:SacrificeThrow ;
+    skos:inScheme judo:kodokan ;
+    skos:prefLabel "Back sacrifice throws"@en,
+        "真捨身技"@ja,
+        "Ma-sutemi-waza"@ja-Latn .
+
+judo:ChokingTechnique a rdfs:Class,
+        skos:Concept,
+        sh:NodeShape,
+        judo:TechniqueCategory ;
+    rdfs:label "Choking technique (shime-waza)"@en ;
+    rdfs:comment "A strangle or choke, such as Hadaka-jime."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:GrapplingTechnique ;
+    skos:broader judo:GrapplingTechnique ;
+    skos:inScheme judo:kodokan ;
+    skos:prefLabel "Choking techniques"@en,
+        "絞技"@ja,
+        "Shime-waza"@ja-Latn .
+
+judo:Combination a rdfs:Class,
+        sh:NodeShape ;
+    rdfs:label "Combination (renraku-waza)"@en ;
+    rdfs:comment "An ordered sequence of two or more techniques by the same person. Sequences are one-way: A leading to B does not mean B leads to A."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:Skill ;
+    sh:property judo:Combination_hasStepShape,
+        judo:definitionShape,
+        judo:nameShape .
+
+judo:CombinationStep a rdfs:Class,
+        sh:NodeShape ;
+    rdfs:label "Combination step"@en ;
+    rdfs:comment "One technique at a given position in a combination."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:property judo:CombinationStep_stepNumberShape,
+        judo:CombinationStep_stepTechniqueShape,
+        judo:CombinationStep_transitionTypeShape .
+
+judo:FootTechnique a rdfs:Class,
+        skos:Concept,
+        sh:NodeShape,
+        judo:TechniqueCategory ;
+    rdfs:label "Foot technique (ashi-waza)"@en ;
+    rdfs:comment "A standing throw relying mainly on the feet and legs, such as Uchi-mata."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:StandingThrow ;
+    skos:broader judo:StandingThrow ;
+    skos:inScheme judo:kodokan ;
+    skos:prefLabel "Foot techniques"@en,
+        "足技"@ja,
+        "Ashi-waza"@ja-Latn .
+
+judo:GrapplingTechnique a rdfs:Class,
+        skos:Concept,
+        sh:NodeShape,
+        judo:TechniqueCategory ;
+    rdfs:label "Grappling technique (katame-waza)"@en ;
+    rdfs:comment "A technique that controls the opponent or forces a submission."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:Technique ;
+    skos:inScheme judo:kodokan ;
+    skos:prefLabel "Grappling techniques"@en,
+        "固技"@ja,
+        "Katame-waza"@ja-Latn ;
+    skos:topConceptOf judo:kodokan .
+
+judo:Grip a rdfs:Class,
+        sh:NodeShape ;
+    rdfs:label "Grip (kumi-kata)"@en ;
+    rdfs:comment "A way of gripping the opponent, such as sleeve and lapel."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:property judo:nameShape .
+
+judo:HandTechnique a rdfs:Class,
+        skos:Concept,
+        sh:NodeShape,
+        judo:TechniqueCategory ;
+    rdfs:label "Hand technique (te-waza)"@en ;
+    rdfs:comment "A standing throw relying mainly on the hands and arms, such as Seoi-nage."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:StandingThrow ;
+    skos:broader judo:StandingThrow ;
+    skos:inScheme judo:kodokan ;
+    skos:prefLabel "Hand techniques"@en,
+        "手技"@ja,
+        "Te-waza"@ja-Latn .
+
+judo:HipTechnique a rdfs:Class,
+        skos:Concept,
+        sh:NodeShape,
+        judo:TechniqueCategory ;
+    rdfs:label "Hip technique (koshi-waza)"@en ;
+    rdfs:comment "A standing throw relying mainly on the hips, such as O-goshi."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:StandingThrow ;
+    skos:broader judo:StandingThrow ;
+    skos:inScheme judo:kodokan ;
+    skos:prefLabel "Hip techniques"@en,
+        "腰技"@ja,
+        "Koshi-waza"@ja-Latn .
+
+judo:HoldingTechnique a rdfs:Class,
+        skos:Concept,
+        sh:NodeShape,
+        judo:TechniqueCategory ;
+    rdfs:label "Holding technique (osaekomi-waza)"@en ;
+    rdfs:comment "A technique that pins the opponent, such as Kesa-gatame."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:GrapplingTechnique ;
+    skos:broader judo:GrapplingTechnique ;
+    skos:inScheme judo:kodokan ;
+    skos:prefLabel "Holding techniques"@en,
+        "抑込技"@ja,
+        "Osaekomi-waza"@ja-Latn .
+
+judo:JointLockTechnique a rdfs:Class,
+        skos:Concept,
+        sh:NodeShape,
+        judo:TechniqueCategory ;
+    rdfs:label "Joint lock technique (kansetsu-waza)"@en ;
+    rdfs:comment "A technique attacking a joint, such as Juji-gatame."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:GrapplingTechnique ;
+    skos:broader judo:GrapplingTechnique ;
+    skos:inScheme judo:kodokan ;
+    skos:prefLabel "Joint lock techniques"@en,
+        "関節技"@ja,
+        "Kansetsu-waza"@ja-Latn .
+
+judo:RuleSet a rdfs:Class,
+        sh:NodeShape ;
+    rdfs:label "Rule set"@en ;
+    rdfs:comment "Competition rules issued by an organisation, such as the IJF rules or the All Japan Championships rules."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:property judo:RuleSet_issuedByShape,
+        judo:nameShape .
+
+judo:SacrificeThrow a rdfs:Class,
+        skos:Concept,
+        sh:NodeShape,
+        judo:TechniqueCategory ;
+    rdfs:label "Sacrifice throw (sutemi-waza)"@en ;
+    rdfs:comment "A throw in which the attacker gives up their own balance and falls."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:ThrowingTechnique ;
+    skos:broader judo:ThrowingTechnique ;
+    skos:inScheme judo:kodokan ;
+    skos:prefLabel "Sacrifice throws"@en,
+        "捨身技"@ja,
+        "Sutemi-waza"@ja-Latn .
+
+judo:SideSacrificeThrow a rdfs:Class,
+        skos:Concept,
+        sh:NodeShape,
+        judo:TechniqueCategory ;
+    rdfs:label "Side sacrifice throw (yoko-sutemi-waza)"@en ;
+    rdfs:comment "A sacrifice throw in which the attacker falls on their side, such as Tani-otoshi."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:SacrificeThrow ;
+    skos:broader judo:SacrificeThrow ;
+    skos:inScheme judo:kodokan ;
+    skos:prefLabel "Side sacrifice throws"@en,
+        "横捨身技"@ja,
+        "Yoko-sutemi-waza"@ja-Latn .
+
+judo:Skill a rdfs:Class,
+        sh:NodeShape ;
+    rdfs:label "Technique or combination"@en ;
+    rdfs:comment "Anything that can be trained and annotated: a single technique or a combination of techniques."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> .
+
+judo:StandingThrow a rdfs:Class,
+        skos:Concept,
+        sh:NodeShape,
+        judo:TechniqueCategory ;
+    rdfs:label "Standing throw (tachi-waza)"@en ;
+    rdfs:comment "A throw made while the attacker stays standing."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:ThrowingTechnique ;
+    skos:broader judo:ThrowingTechnique ;
+    skos:inScheme judo:kodokan ;
+    skos:prefLabel "Standing throws"@en,
+        "立技"@ja,
+        "Tachi-waza"@ja-Latn .
+
+judo:Technique a rdfs:Class,
+        sh:NodeShape ;
+    rdfs:label "Technique"@en ;
+    rdfs:comment "A single judo technique, such as Uchi-mata. Create it in its category class, such as Foot technique, and give the same category as its broader concept. It may have more than one."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf skos:Concept,
+        judo:Skill ;
+    sh:property judo:Technique_broaderShape,
+        judo:Technique_counteredByShape,
+        judo:Technique_suitableGripShape,
+        judo:altLabelShape,
+        judo:definitionShape,
+        judo:exactMatchShape,
+        judo:inSchemeShape,
+        judo:prefLabelShape .
+
+judo:TechniqueCategory a rdfs:Class,
+        sh:NodeShape ;
+    rdfs:label "Technique category"@en ;
+    rdfs:comment "A category of techniques, such as Foot techniques (ashi-waza). Its broader concept is the category above it; top categories have none."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf skos:Concept ;
+    sh:property judo:TechniqueCategory_broaderShape,
+        judo:TechniqueCategory_topConceptOfShape,
+        judo:altLabelShape,
+        judo:definitionShape,
+        judo:exactMatchShape,
+        judo:inSchemeShape,
+        judo:prefLabelShape .
+
+judo:TechniqueRuling a rdfs:Class,
+        sh:NodeShape ;
+    rdfs:label "Technique ruling"@en ;
+    rdfs:comment "The status of one technique under one rule set during a period."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:property judo:TechniqueRuling_ruledTechniqueShape,
+        judo:TechniqueRuling_rulingConditionShape,
+        judo:TechniqueRuling_rulingStatusShape,
+        judo:TechniqueRuling_underRuleSetShape,
+        judo:TechniqueRuling_validFromShape,
+        judo:TechniqueRuling_validToShape .
+
+judo:TechniqueScheme a rdfs:Class,
+        sh:NodeShape ;
+    rdfs:label "Technique scheme"@en ;
+    rdfs:comment "A classification of judo techniques, such as the Kodokan classification."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf skos:ConceptScheme ;
+    sh:property judo:prefLabelShape .
+
+judo:ThrowingTechnique a rdfs:Class,
+        skos:Concept,
+        sh:NodeShape,
+        judo:TechniqueCategory ;
+    rdfs:label "Throwing technique (nage-waza)"@en ;
+    rdfs:comment "A technique that throws the opponent."@en ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    rdfs:subClassOf judo:Technique ;
+    skos:inScheme judo:kodokan ;
+    skos:prefLabel "Throwing techniques"@en,
+        "投技"@ja,
+        "Nage-waza"@ja-Latn ;
+    skos:topConceptOf judo:kodokan ;
+    sh:property judo:Technique_offBalancingDirectionShape .
+
+judo:CombinationStep_stepNumberShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:minInclusive 1 ;
+    sh:name "step number"@en ;
+    sh:path judo:stepNumber .
+
+judo:CombinationStep_stepTechniqueShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:class judo:Technique ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "step technique"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path judo:stepTechnique .
+
+judo:CombinationStep_transitionTypeShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:datatype xsd:string ;
+    sh:in ( "same direction" "different direction" "into groundwork" ) ;
+    sh:maxCount 1 ;
+    sh:name "transition type"@en ;
+    sh:path judo:transitionType .
+
+judo:Combination_hasStepShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:class judo:CombinationStep ;
+    sh:minCount 2 ;
+    sh:name "has step"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path judo:hasStep .
+
+judo:RuleSet_issuedByShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "issued by"@en ;
+    sh:path judo:issuedBy .
+
+judo:TechniqueCategory_broaderShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:class judo:TechniqueCategory ;
+    sh:description "The category above this one."@en ;
+    sh:name "broader category"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path skos:broader .
+
+judo:TechniqueCategory_topConceptOfShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:class judo:TechniqueScheme ;
+    sh:description "The classification in which this is a top category."@en ;
+    sh:name "top concept of"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path skos:topConceptOf .
+
+judo:TechniqueRuling_ruledTechniqueShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:class judo:Technique ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "ruled technique"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path judo:ruledTechnique .
+
+judo:TechniqueRuling_rulingConditionShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:datatype xsd:string ;
+    sh:name "ruling condition"@en ;
+    sh:path judo:rulingCondition .
+
+judo:TechniqueRuling_rulingStatusShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:datatype xsd:string ;
+    sh:in ( "allowed" "restricted" "banned" ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "ruling status"@en ;
+    sh:path judo:rulingStatus .
+
+judo:TechniqueRuling_underRuleSetShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:class judo:RuleSet ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "under rule set"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path judo:underRuleSet .
+
+judo:TechniqueRuling_validFromShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:name "valid from"@en ;
+    sh:path judo:validFrom .
+
+judo:TechniqueRuling_validToShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:name "valid to"@en ;
+    sh:path judo:validTo .
+
+judo:Technique_broaderShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:class judo:TechniqueCategory ;
+    sh:description "The category the technique belongs to."@en ;
+    sh:minCount 1 ;
+    sh:name "category"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path skos:broader .
+
+judo:Technique_counteredByShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:class judo:Technique ;
+    sh:name "countered by"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path judo:counteredBy .
+
+judo:Technique_offBalancingDirectionShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:datatype xsd:string ;
+    sh:description "Used for throws."@en ;
+    sh:in ( "front" "front right" "right" "back right" "back" "back left" "left" "front left" ) ;
+    sh:name "off-balancing direction (kuzushi)"@en ;
+    sh:path judo:offBalancingDirection .
+
+judo:Technique_suitableGripShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:class judo:Grip ;
+    sh:name "suitable grip"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path judo:suitableGrip .
+
+judo:counteredBy a rdf:Property,
+        owl:ObjectProperty ;
+    rdfs:label "countered by"@en ;
+    rdfs:comment "A technique the opponent can use to counter this one."@en .
+
+judo:hasStep a rdf:Property,
+        owl:ObjectProperty ;
+    rdfs:label "has step"@en ;
+    rdfs:comment "A step of the combination."@en .
+
+judo:issuedBy a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "issued by"@en ;
+    rdfs:comment "The organisation that issues the rules."@en .
+
+judo:name a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:comment "The usual name."@en .
+
+judo:offBalancingDirection a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "off-balancing direction (kuzushi)"@en ;
+    rdfs:comment "A direction in which the opponent is unbalanced, from the opponent's point of view."@en .
+
+judo:ruledTechnique a rdf:Property,
+        owl:ObjectProperty ;
+    rdfs:label "ruled technique"@en ;
+    rdfs:comment "The technique the ruling is about."@en .
+
+judo:rulingCondition a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "ruling condition"@en ;
+    rdfs:comment "A condition on the ruling, such as an age group, grip or situation."@en .
+
+judo:rulingStatus a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "ruling status"@en ;
+    rdfs:comment "Whether the technique is allowed, restricted or banned."@en .
+
+judo:stepNumber a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "step number"@en ;
+    rdfs:comment "The position in the combination, starting at 1."@en .
+
+judo:stepTechnique a rdf:Property,
+        owl:ObjectProperty ;
+    rdfs:label "step technique"@en ;
+    rdfs:comment "The technique used at this step."@en .
+
+judo:suitableGrip a rdf:Property,
+        owl:ObjectProperty ;
+    rdfs:label "suitable grip"@en ;
+    rdfs:comment "A grip that suits the technique."@en .
+
+judo:transitionType a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "transition type"@en ;
+    rdfs:comment "How this step follows from the previous one. Leave empty on the first step."@en .
+
+judo:underRuleSet a rdf:Property,
+        owl:ObjectProperty ;
+    rdfs:label "under rule set"@en ;
+    rdfs:comment "The rule set the ruling belongs to."@en .
+
+judo:validFrom a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "valid from"@en ;
+    rdfs:comment "The first day the ruling applies."@en .
+
+judo:validTo a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "valid to"@en ;
+    rdfs:comment "The last day the ruling applies. Empty while it is still in force."@en .
+
+judo:altLabelShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:datatype rdf:langString ;
+    sh:description "Another name or spelling, with its language."@en ;
+    sh:name "alternative label"@en ;
+    sh:path skos:altLabel .
+
+judo:exactMatchShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:description "The same concept elsewhere, such as a Wikidata item (http://www.wikidata.org/entity/Q2205320)."@en ;
+    sh:name "exact match"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path skos:exactMatch .
+
+judo:inSchemeShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:class judo:TechniqueScheme ;
+    sh:description "The classification it is part of."@en ;
+    sh:minCount 1 ;
+    sh:name "in scheme"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path skos:inScheme .
+
+judo:definitionShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:datatype rdf:langString ;
+    sh:description "What it is and how it is done, with its language. At most one text per language. Personal remarks belong in training notes."@en ;
+    sh:name "description"@en ;
+    sh:path skos:definition ;
+    sh:uniqueLang true .
+
+judo:nameShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "name"@en ;
+    sh:path judo:name .
+
+judo:prefLabelShape a sh:PropertyShape ;
+    rdfs:isDefinedBy <https://ontologies.andrefs.com/judo-techniques> ;
+    sh:datatype rdf:langString ;
+    sh:description "The usual name, at most one per language: ja-Latn for romanised Japanese, ja for Japanese script, en for English."@en ;
+    sh:minCount 1 ;
+    sh:name "preferred label"@en ;
+    sh:path skos:prefLabel ;
+    sh:uniqueLang true .
+
+judo:kodokan a skos:ConceptScheme,
+        judo:TechniqueScheme ;
+    skos:prefLabel "Kodokan classification"@en .
+
+<https://ontologies.andrefs.com/judo-techniques> a owl:Ontology ;
+    dc:creator "André Santos" ;
+    dcterms:created "2026-12-29"^^xsd:date ;
+    dcterms:description "Judo techniques and their Kodokan categories, grips, combinations, counters, and their status under different competition rules."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:title "Judo Techniques"@en ;
+    vann:preferredNamespacePrefix "judo" ;
+    vann:preferredNamespaceUri "https://ontologies.andrefs.com/judo-techniques#" ;
+    owl:versionIRI <https://ontologies.andrefs.com/judo-techniques/v0.0.1/> ;
+    owl:versionInfo "0.0.1" .
+

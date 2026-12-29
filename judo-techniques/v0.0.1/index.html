@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judo Techniques 0.0.1</title>
+<link rel="alternate" type="text/turtle" href="judo-techniques.ttl">
+<meta name="description" content="Judo techniques and their Kodokan categories, grips, combinations, counters, and their status under different competition rules.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1d2228;--muted:#5c6670;--line:#dfe3e8;--soft:#f5f7f9;--link:#0b5cad}
+@media(prefers-color-scheme:dark){:root{--bg:#15181c;--fg:#e6e9ec;--muted:#9aa5b1;--line:#30363d;--soft:#1d2126;--link:#7ab7ff}}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+main{max-width:56rem;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 .5rem}h2{margin:3rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+h3{margin:0 0 .25rem;font-size:1.1rem}a{color:var(--link)}p{margin:.4rem 0}
+.lead{font-size:1.1rem;color:var(--muted)}.muted{color:var(--muted)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}code{overflow-wrap:anywhere}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1rem;overflow-x:auto}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1.25rem;margin:1.25rem 0}dt{color:var(--muted)}dd{margin:0;min-width:0}
+.term{padding:1.1rem 0;border-top:1px solid var(--line)}.term:target,tr:target{background:var(--soft);outline:2px solid var(--link);outline-offset:4px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:.75rem 0;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:.45rem .75rem .45rem 0;border-top:1px solid var(--line)}th{color:var(--muted);font-weight:500;border-top:0}
+ul.tree,ul.tree ul{list-style:none;padding-left:1.25rem;border-left:1px solid var(--line)}ul.tree{padding-left:0;border:0}ul.tree li{margin:.35rem 0}
+nav{margin-bottom:1rem}nav a{margin-right:1rem}h2+.term{border-top:0;padding-top:0}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../">All ontologies</a><a href="../">Latest version</a></nav>
+<h1>Judo Techniques</h1><p class="lead">Judo techniques and their Kodokan categories, grips, combinations, counters, and their status under different competition rules.</p>
+<dl>
+<dt>Address</dt><dd><code>https://ontologies.andrefs.com/judo-techniques</code></dd>
+<dt>Version</dt><dd><a href="https://ontologies.andrefs.com/judo-techniques/v0.0.1/">0.0.1</a></dd>
+<dt>Author</dt><dd>André Santos</dd>
+<dt>Created</dt><dd>2026-12-29</dd>
+<dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></dd>
+<dt>Download</dt><dd><a href="judo-techniques.ttl">Turtle (judo-techniques.ttl)</a></dd>
+<dt>Prefix</dt><dd><code>@prefix judo: &lt;https://ontologies.andrefs.com/judo-techniques#&gt; .</code></dd>
+</dl>
+<nav><a href="#categories">Categories</a><a href="#classes">Classes</a><a href="#properties">Properties</a><a href="#fields">Fields</a></nav>
+<h2 id="categories">Categories</h2>
+<p id="kodokan">Kodokan classification <code>judo:kodokan</code></p>
+<ul class="tree"><li><a href="#GrapplingTechnique">Grappling techniques</a> <span class="muted">Katame-waza <span lang="ja">固技</span></span><ul><li><a href="#ChokingTechnique">Choking techniques</a> <span class="muted">Shime-waza <span lang="ja">絞技</span></span></li><li><a href="#HoldingTechnique">Holding techniques</a> <span class="muted">Osaekomi-waza <span lang="ja">抑込技</span></span></li><li><a href="#JointLockTechnique">Joint lock techniques</a> <span class="muted">Kansetsu-waza <span lang="ja">関節技</span></span></li></ul></li><li><a href="#ThrowingTechnique">Throwing techniques</a> <span class="muted">Nage-waza <span lang="ja">投技</span></span><ul><li><a href="#SacrificeThrow">Sacrifice throws</a> <span class="muted">Sutemi-waza <span lang="ja">捨身技</span></span><ul><li><a href="#BackSacrificeThrow">Back sacrifice throws</a> <span class="muted">Ma-sutemi-waza <span lang="ja">真捨身技</span></span></li><li><a href="#SideSacrificeThrow">Side sacrifice throws</a> <span class="muted">Yoko-sutemi-waza <span lang="ja">横捨身技</span></span></li></ul></li><li><a href="#StandingThrow">Standing throws</a> <span class="muted">Tachi-waza <span lang="ja">立技</span></span><ul><li><a href="#FootTechnique">Foot techniques</a> <span class="muted">Ashi-waza <span lang="ja">足技</span></span></li><li><a href="#HandTechnique">Hand techniques</a> <span class="muted">Te-waza <span lang="ja">手技</span></span></li><li><a href="#HipTechnique">Hip techniques</a> <span class="muted">Koshi-waza <span lang="ja">腰技</span></span></li></ul></li></ul></li></ul>
+<h2 id="classes">Classes</h2>
+<section class="term" id="BackSacrificeThrow"><h3>Back sacrifice throw (ma-sutemi-waza)</h3><p><code>judo:BackSacrificeThrow</code></p>
+<p>A sacrifice throw in which the attacker falls on their back, such as Tomoe-nage.</p>
+<p class="muted">A kind of <a href="#SacrificeThrow"><code>judo:SacrificeThrow</code></a>. Fields of its parents apply too.</p>
+</section>
+<section class="term" id="ChokingTechnique"><h3>Choking technique (shime-waza)</h3><p><code>judo:ChokingTechnique</code></p>
+<p>A strangle or choke, such as Hadaka-jime.</p>
+<p class="muted">A kind of <a href="#GrapplingTechnique"><code>judo:GrapplingTechnique</code></a>. Fields of its parents apply too.</p>
+</section>
+<section class="term" id="Combination"><h3>Combination (renraku-waza)</h3><p><code>judo:Combination</code></p>
+<p>An ordered sequence of two or more techniques by the same person. Sequences are one-way: A leading to B does not mean B leads to A.</p>
+<p class="muted">A kind of <a href="#Skill"><code>judo:Skill</code></a>. Fields of its parents apply too.</p>
+<div class="scroll"><table><tr><th>Field</th><th>Value</th><th>How many</th></tr>
+<tr><td><a href="#definitionShape">description</a></td><td>Text with a language</td><td>0 or more, one per language</td></tr>
+<tr><td><a href="#Combination_hasStepShape">has step</a></td><td><a href="#CombinationStep"><code>judo:CombinationStep</code></a></td><td>2 or more</td></tr>
+<tr><td><a href="#nameShape">name</a></td><td><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></td><td>1</td></tr>
+</table></div>
+</section>
+<section class="term" id="CombinationStep"><h3>Combination step</h3><p><code>judo:CombinationStep</code></p>
+<p>One technique at a given position in a combination.</p>
+<div class="scroll"><table><tr><th>Field</th><th>Value</th><th>How many</th></tr>
+<tr><td><a href="#CombinationStep_stepNumberShape">step number</a></td><td><a href="http://www.w3.org/2001/XMLSchema#integer"><code>xsd:integer</code></a></td><td>1</td></tr>
+<tr><td><a href="#CombinationStep_stepTechniqueShape">step technique</a></td><td><a href="#Technique"><code>judo:Technique</code></a></td><td>1</td></tr>
+<tr><td><a href="#CombinationStep_transitionTypeShape">transition type</a></td><td>One of: same direction, different direction, into groundwork</td><td>0 to 1</td></tr>
+</table></div>
+</section>
+<section class="term" id="FootTechnique"><h3>Foot technique (ashi-waza)</h3><p><code>judo:FootTechnique</code></p>
+<p>A standing throw relying mainly on the feet and legs, such as Uchi-mata.</p>
+<p class="muted">A kind of <a href="#StandingThrow"><code>judo:StandingThrow</code></a>. Fields of its parents apply too.</p>
+</section>
+<section class="term" id="GrapplingTechnique"><h3>Grappling technique (katame-waza)</h3><p><code>judo:GrapplingTechnique</code></p>
+<p>A technique that controls the opponent or forces a submission.</p>
+<p class="muted">A kind of <a href="#Technique"><code>judo:Technique</code></a>. Fields of its parents apply too.</p>
+</section>
+<section class="term" id="Grip"><h3>Grip (kumi-kata)</h3><p><code>judo:Grip</code></p>
+<p>A way of gripping the opponent, such as sleeve and lapel.</p>
+<div class="scroll"><table><tr><th>Field</th><th>Value</th><th>How many</th></tr>
+<tr><td><a href="#nameShape">name</a></td><td><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></td><td>1</td></tr>
+</table></div>
+</section>
+<section class="term" id="HandTechnique"><h3>Hand technique (te-waza)</h3><p><code>judo:HandTechnique</code></p>
+<p>A standing throw relying mainly on the hands and arms, such as Seoi-nage.</p>
+<p class="muted">A kind of <a href="#StandingThrow"><code>judo:StandingThrow</code></a>. Fields of its parents apply too.</p>
+</section>
+<section class="term" id="HipTechnique"><h3>Hip technique (koshi-waza)</h3><p><code>judo:HipTechnique</code></p>
+<p>A standing throw relying mainly on the hips, such as O-goshi.</p>
+<p class="muted">A kind of <a href="#StandingThrow"><code>judo:StandingThrow</code></a>. Fields of its parents apply too.</p>
+</section>
+<section class="term" id="HoldingTechnique"><h3>Holding technique (osaekomi-waza)</h3><p><code>judo:HoldingTechnique</code></p>
+<p>A technique that pins the opponent, such as Kesa-gatame.</p>
+<p class="muted">A kind of <a href="#GrapplingTechnique"><code>judo:GrapplingTechnique</code></a>. Fields of its parents apply too.</p>
+</section>
+<section class="term" id="JointLockTechnique"><h3>Joint lock technique (kansetsu-waza)</h3><p><code>judo:JointLockTechnique</code></p>
+<p>A technique attacking a joint, such as Juji-gatame.</p>
+<p class="muted">A kind of <a href="#GrapplingTechnique"><code>judo:GrapplingTechnique</code></a>. Fields of its parents apply too.</p>
+</section>
+<section class="term" id="RuleSet"><h3>Rule set</h3><p><code>judo:RuleSet</code></p>
+<p>Competition rules issued by an organisation, such as the IJF rules or the All Japan Championships rules.</p>
+<div class="scroll"><table><tr><th>Field</th><th>Value</th><th>How many</th></tr>
+<tr><td><a href="#RuleSet_issuedByShape">issued by</a></td><td><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></td><td>0 to 1</td></tr>
+<tr><td><a href="#nameShape">name</a></td><td><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></td><td>1</td></tr>
+</table></div>
+</section>
+<section class="term" id="SacrificeThrow"><h3>Sacrifice throw (sutemi-waza)</h3><p><code>judo:SacrificeThrow</code></p>
+<p>A throw in which the attacker gives up their own balance and falls.</p>
+<p class="muted">A kind of <a href="#ThrowingTechnique"><code>judo:ThrowingTechnique</code></a>. Fields of its parents apply too.</p>
+</section>
+<section class="term" id="SideSacrificeThrow"><h3>Side sacrifice throw (yoko-sutemi-waza)</h3><p><code>judo:SideSacrificeThrow</code></p>
+<p>A sacrifice throw in which the attacker falls on their side, such as Tani-otoshi.</p>
+<p class="muted">A kind of <a href="#SacrificeThrow"><code>judo:SacrificeThrow</code></a>. Fields of its parents apply too.</p>
+</section>
+<section class="term" id="Skill"><h3>Technique or combination</h3><p><code>judo:Skill</code></p>
+<p>Anything that can be trained and annotated: a single technique or a combination of techniques.</p>
+</section>
+<section class="term" id="StandingThrow"><h3>Standing throw (tachi-waza)</h3><p><code>judo:StandingThrow</code></p>
+<p>A throw made while the attacker stays standing.</p>
+<p class="muted">A kind of <a href="#ThrowingTechnique"><code>judo:ThrowingTechnique</code></a>. Fields of its parents apply too.</p>
+</section>
+<section class="term" id="Technique"><h3>Technique</h3><p><code>judo:Technique</code></p>
+<p>A single judo technique, such as Uchi-mata. Create it in its category class, such as Foot technique, and give the same category as its broader concept. It may have more than one.</p>
+<p class="muted">A kind of <a href="http://www.w3.org/2004/02/skos/core#Concept"><code>skos:Concept</code></a>, <a href="#Skill"><code>judo:Skill</code></a>. Fields of its parents apply too.</p>
+<div class="scroll"><table><tr><th>Field</th><th>Value</th><th>How many</th></tr>
+<tr><td><a href="#altLabelShape">alternative label</a></td><td>Text with a language</td><td>0 or more</td></tr>
+<tr><td><a href="#Technique_broaderShape">category</a></td><td><a href="#TechniqueCategory"><code>judo:TechniqueCategory</code></a></td><td>1 or more</td></tr>
+<tr><td><a href="#Technique_counteredByShape">countered by</a></td><td><a href="#Technique"><code>judo:Technique</code></a></td><td>0 or more</td></tr>
+<tr><td><a href="#definitionShape">description</a></td><td>Text with a language</td><td>0 or more, one per language</td></tr>
+<tr><td><a href="#exactMatchShape">exact match</a></td><td>An address (IRI)</td><td>0 or more</td></tr>
+<tr><td><a href="#inSchemeShape">in scheme</a></td><td><a href="#TechniqueScheme"><code>judo:TechniqueScheme</code></a></td><td>1 or more</td></tr>
+<tr><td><a href="#prefLabelShape">preferred label</a></td><td>Text with a language</td><td>1 or more, one per language</td></tr>
+<tr><td><a href="#Technique_suitableGripShape">suitable grip</a></td><td><a href="#Grip"><code>judo:Grip</code></a></td><td>0 or more</td></tr>
+</table></div>
+</section>
+<section class="term" id="TechniqueCategory"><h3>Technique category</h3><p><code>judo:TechniqueCategory</code></p>
+<p>A category of techniques, such as Foot techniques (ashi-waza). Its broader concept is the category above it; top categories have none.</p>
+<p class="muted">A kind of <a href="http://www.w3.org/2004/02/skos/core#Concept"><code>skos:Concept</code></a>. Fields of its parents apply too.</p>
+<div class="scroll"><table><tr><th>Field</th><th>Value</th><th>How many</th></tr>
+<tr><td><a href="#altLabelShape">alternative label</a></td><td>Text with a language</td><td>0 or more</td></tr>
+<tr><td><a href="#TechniqueCategory_broaderShape">broader category</a></td><td><a href="#TechniqueCategory"><code>judo:TechniqueCategory</code></a></td><td>0 or more</td></tr>
+<tr><td><a href="#definitionShape">description</a></td><td>Text with a language</td><td>0 or more, one per language</td></tr>
+<tr><td><a href="#exactMatchShape">exact match</a></td><td>An address (IRI)</td><td>0 or more</td></tr>
+<tr><td><a href="#inSchemeShape">in scheme</a></td><td><a href="#TechniqueScheme"><code>judo:TechniqueScheme</code></a></td><td>1 or more</td></tr>
+<tr><td><a href="#prefLabelShape">preferred label</a></td><td>Text with a language</td><td>1 or more, one per language</td></tr>
+<tr><td><a href="#TechniqueCategory_topConceptOfShape">top concept of</a></td><td><a href="#TechniqueScheme"><code>judo:TechniqueScheme</code></a></td><td>0 or more</td></tr>
+</table></div>
+</section>
+<section class="term" id="TechniqueRuling"><h3>Technique ruling</h3><p><code>judo:TechniqueRuling</code></p>
+<p>The status of one technique under one rule set during a period.</p>
+<div class="scroll"><table><tr><th>Field</th><th>Value</th><th>How many</th></tr>
+<tr><td><a href="#TechniqueRuling_ruledTechniqueShape">ruled technique</a></td><td><a href="#Technique"><code>judo:Technique</code></a></td><td>1</td></tr>
+<tr><td><a href="#TechniqueRuling_rulingConditionShape">ruling condition</a></td><td><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></td><td>0 or more</td></tr>
+<tr><td><a href="#TechniqueRuling_rulingStatusShape">ruling status</a></td><td>One of: allowed, restricted, banned</td><td>1</td></tr>
+<tr><td><a href="#TechniqueRuling_underRuleSetShape">under rule set</a></td><td><a href="#RuleSet"><code>judo:RuleSet</code></a></td><td>1</td></tr>
+<tr><td><a href="#TechniqueRuling_validFromShape">valid from</a></td><td><a href="http://www.w3.org/2001/XMLSchema#date"><code>xsd:date</code></a></td><td>0 to 1</td></tr>
+<tr><td><a href="#TechniqueRuling_validToShape">valid to</a></td><td><a href="http://www.w3.org/2001/XMLSchema#date"><code>xsd:date</code></a></td><td>0 to 1</td></tr>
+</table></div>
+</section>
+<section class="term" id="TechniqueScheme"><h3>Technique scheme</h3><p><code>judo:TechniqueScheme</code></p>
+<p>A classification of judo techniques, such as the Kodokan classification.</p>
+<p class="muted">A kind of <a href="http://www.w3.org/2004/02/skos/core#ConceptScheme"><code>skos:ConceptScheme</code></a>. Fields of its parents apply too.</p>
+<div class="scroll"><table><tr><th>Field</th><th>Value</th><th>How many</th></tr>
+<tr><td><a href="#prefLabelShape">preferred label</a></td><td>Text with a language</td><td>1 or more, one per language</td></tr>
+</table></div>
+</section>
+<section class="term" id="ThrowingTechnique"><h3>Throwing technique (nage-waza)</h3><p><code>judo:ThrowingTechnique</code></p>
+<p>A technique that throws the opponent.</p>
+<p class="muted">A kind of <a href="#Technique"><code>judo:Technique</code></a>. Fields of its parents apply too.</p>
+<div class="scroll"><table><tr><th>Field</th><th>Value</th><th>How many</th></tr>
+<tr><td><a href="#Technique_offBalancingDirectionShape">off-balancing direction (kuzushi)</a></td><td>One of: front, front right, right, back right, back, back left, left, front left</td><td>0 or more</td></tr>
+</table></div>
+</section>
+<h2 id="properties">Properties</h2>
+<section class="term" id="counteredBy"><h3>countered by</h3><p><code>judo:counteredBy</code></p><p>A technique the opponent can use to counter this one.</p></section>
+<section class="term" id="hasStep"><h3>has step</h3><p><code>judo:hasStep</code></p><p>A step of the combination.</p></section>
+<section class="term" id="issuedBy"><h3>issued by</h3><p><code>judo:issuedBy</code></p><p>The organisation that issues the rules.</p></section>
+<section class="term" id="name"><h3>name</h3><p><code>judo:name</code></p><p>The usual name.</p></section>
+<section class="term" id="offBalancingDirection"><h3>off-balancing direction (kuzushi)</h3><p><code>judo:offBalancingDirection</code></p><p>A direction in which the opponent is unbalanced, from the opponent&#x27;s point of view.</p></section>
+<section class="term" id="ruledTechnique"><h3>ruled technique</h3><p><code>judo:ruledTechnique</code></p><p>The technique the ruling is about.</p></section>
+<section class="term" id="rulingCondition"><h3>ruling condition</h3><p><code>judo:rulingCondition</code></p><p>A condition on the ruling, such as an age group, grip or situation.</p></section>
+<section class="term" id="rulingStatus"><h3>ruling status</h3><p><code>judo:rulingStatus</code></p><p>Whether the technique is allowed, restricted or banned.</p></section>
+<section class="term" id="stepNumber"><h3>step number</h3><p><code>judo:stepNumber</code></p><p>The position in the combination, starting at 1.</p></section>
+<section class="term" id="stepTechnique"><h3>step technique</h3><p><code>judo:stepTechnique</code></p><p>The technique used at this step.</p></section>
+<section class="term" id="suitableGrip"><h3>suitable grip</h3><p><code>judo:suitableGrip</code></p><p>A grip that suits the technique.</p></section>
+<section class="term" id="transitionType"><h3>transition type</h3><p><code>judo:transitionType</code></p><p>How this step follows from the previous one. Leave empty on the first step.</p></section>
+<section class="term" id="underRuleSet"><h3>under rule set</h3><p><code>judo:underRuleSet</code></p><p>The rule set the ruling belongs to.</p></section>
+<section class="term" id="validFrom"><h3>valid from</h3><p><code>judo:validFrom</code></p><p>The first day the ruling applies.</p></section>
+<section class="term" id="validTo"><h3>valid to</h3><p><code>judo:validTo</code></p><p>The last day the ruling applies. Empty while it is still in force.</p></section>
+<h2 id="fields">Fields</h2><p>The rules (SHACL property shapes) that say which values each class accepts.</p>
+<div class="scroll"><table><tr><th>Field</th><th>Property</th><th>Value</th><th>How many</th><th>Notes</th></tr>
+<tr id="altLabelShape"><td>alternative label<br><code class="muted">altLabelShape</code></td><td><a href="http://www.w3.org/2004/02/skos/core#altLabel"><code>skos:altLabel</code></a></td><td>Text with a language</td><td>0 or more</td><td>Another name or spelling, with its language.</td></tr>
+<tr id="Combination_hasStepShape"><td>has step<br><code class="muted">Combination_hasStepShape</code></td><td><a href="#hasStep"><code>judo:hasStep</code></a></td><td><a href="#CombinationStep"><code>judo:CombinationStep</code></a></td><td>2 or more</td><td>A step of the combination.</td></tr>
+<tr id="CombinationStep_stepNumberShape"><td>step number<br><code class="muted">CombinationStep_stepNumberShape</code></td><td><a href="#stepNumber"><code>judo:stepNumber</code></a></td><td><a href="http://www.w3.org/2001/XMLSchema#integer"><code>xsd:integer</code></a></td><td>1</td><td>The position in the combination, starting at 1. Minimum 1.</td></tr>
+<tr id="CombinationStep_stepTechniqueShape"><td>step technique<br><code class="muted">CombinationStep_stepTechniqueShape</code></td><td><a href="#stepTechnique"><code>judo:stepTechnique</code></a></td><td><a href="#Technique"><code>judo:Technique</code></a></td><td>1</td><td>The technique used at this step.</td></tr>
+<tr id="CombinationStep_transitionTypeShape"><td>transition type<br><code class="muted">CombinationStep_transitionTypeShape</code></td><td><a href="#transitionType"><code>judo:transitionType</code></a></td><td>One of: same direction, different direction, into groundwork</td><td>0 to 1</td><td>How this step follows from the previous one. Leave empty on the first step.</td></tr>
+<tr id="definitionShape"><td>description<br><code class="muted">definitionShape</code></td><td><a href="http://www.w3.org/2004/02/skos/core#definition"><code>skos:definition</code></a></td><td>Text with a language</td><td>0 or more, one per language</td><td>What it is and how it is done, with its language. At most one text per language. Personal remarks belong in training notes.</td></tr>
+<tr id="exactMatchShape"><td>exact match<br><code class="muted">exactMatchShape</code></td><td><a href="http://www.w3.org/2004/02/skos/core#exactMatch"><code>skos:exactMatch</code></a></td><td>An address (IRI)</td><td>0 or more</td><td>The same concept elsewhere, such as a Wikidata item (http://www.wikidata.org/entity/Q2205320).</td></tr>
+<tr id="inSchemeShape"><td>in scheme<br><code class="muted">inSchemeShape</code></td><td><a href="http://www.w3.org/2004/02/skos/core#inScheme"><code>skos:inScheme</code></a></td><td><a href="#TechniqueScheme"><code>judo:TechniqueScheme</code></a></td><td>1 or more</td><td>The classification it is part of.</td></tr>
+<tr id="nameShape"><td>name<br><code class="muted">nameShape</code></td><td><a href="#name"><code>judo:name</code></a></td><td><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></td><td>1</td><td>The usual name.</td></tr>
+<tr id="prefLabelShape"><td>preferred label<br><code class="muted">prefLabelShape</code></td><td><a href="http://www.w3.org/2004/02/skos/core#prefLabel"><code>skos:prefLabel</code></a></td><td>Text with a language</td><td>1 or more, one per language</td><td>The usual name, at most one per language: ja-Latn for romanised Japanese, ja for Japanese script, en for English.</td></tr>
+<tr id="RuleSet_issuedByShape"><td>issued by<br><code class="muted">RuleSet_issuedByShape</code></td><td><a href="#issuedBy"><code>judo:issuedBy</code></a></td><td><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></td><td>0 to 1</td><td>The organisation that issues the rules.</td></tr>
+<tr id="Technique_broaderShape"><td>category<br><code class="muted">Technique_broaderShape</code></td><td><a href="http://www.w3.org/2004/02/skos/core#broader"><code>skos:broader</code></a></td><td><a href="#TechniqueCategory"><code>judo:TechniqueCategory</code></a></td><td>1 or more</td><td>The category the technique belongs to.</td></tr>
+<tr id="Technique_counteredByShape"><td>countered by<br><code class="muted">Technique_counteredByShape</code></td><td><a href="#counteredBy"><code>judo:counteredBy</code></a></td><td><a href="#Technique"><code>judo:Technique</code></a></td><td>0 or more</td><td>A technique the opponent can use to counter this one.</td></tr>
+<tr id="Technique_offBalancingDirectionShape"><td>off-balancing direction (kuzushi)<br><code class="muted">Technique_offBalancingDirectionShape</code></td><td><a href="#offBalancingDirection"><code>judo:offBalancingDirection</code></a></td><td>One of: front, front right, right, back right, back, back left, left, front left</td><td>0 or more</td><td>Used for throws.</td></tr>
+<tr id="Technique_suitableGripShape"><td>suitable grip<br><code class="muted">Technique_suitableGripShape</code></td><td><a href="#suitableGrip"><code>judo:suitableGrip</code></a></td><td><a href="#Grip"><code>judo:Grip</code></a></td><td>0 or more</td><td>A grip that suits the technique.</td></tr>
+<tr id="TechniqueCategory_broaderShape"><td>broader category<br><code class="muted">TechniqueCategory_broaderShape</code></td><td><a href="http://www.w3.org/2004/02/skos/core#broader"><code>skos:broader</code></a></td><td><a href="#TechniqueCategory"><code>judo:TechniqueCategory</code></a></td><td>0 or more</td><td>The category above this one.</td></tr>
+<tr id="TechniqueCategory_topConceptOfShape"><td>top concept of<br><code class="muted">TechniqueCategory_topConceptOfShape</code></td><td><a href="http://www.w3.org/2004/02/skos/core#topConceptOf"><code>skos:topConceptOf</code></a></td><td><a href="#TechniqueScheme"><code>judo:TechniqueScheme</code></a></td><td>0 or more</td><td>The classification in which this is a top category.</td></tr>
+<tr id="TechniqueRuling_ruledTechniqueShape"><td>ruled technique<br><code class="muted">TechniqueRuling_ruledTechniqueShape</code></td><td><a href="#ruledTechnique"><code>judo:ruledTechnique</code></a></td><td><a href="#Technique"><code>judo:Technique</code></a></td><td>1</td><td>The technique the ruling is about.</td></tr>
+<tr id="TechniqueRuling_rulingConditionShape"><td>ruling condition<br><code class="muted">TechniqueRuling_rulingConditionShape</code></td><td><a href="#rulingCondition"><code>judo:rulingCondition</code></a></td><td><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></td><td>0 or more</td><td>A condition on the ruling, such as an age group, grip or situation.</td></tr>
+<tr id="TechniqueRuling_rulingStatusShape"><td>ruling status<br><code class="muted">TechniqueRuling_rulingStatusShape</code></td><td><a href="#rulingStatus"><code>judo:rulingStatus</code></a></td><td>One of: allowed, restricted, banned</td><td>1</td><td>Whether the technique is allowed, restricted or banned.</td></tr>
+<tr id="TechniqueRuling_underRuleSetShape"><td>under rule set<br><code class="muted">TechniqueRuling_underRuleSetShape</code></td><td><a href="#underRuleSet"><code>judo:underRuleSet</code></a></td><td><a href="#RuleSet"><code>judo:RuleSet</code></a></td><td>1</td><td>The rule set the ruling belongs to.</td></tr>
+<tr id="TechniqueRuling_validFromShape"><td>valid from<br><code class="muted">TechniqueRuling_validFromShape</code></td><td><a href="#validFrom"><code>judo:validFrom</code></a></td><td><a href="http://www.w3.org/2001/XMLSchema#date"><code>xsd:date</code></a></td><td>0 to 1</td><td>The first day the ruling applies.</td></tr>
+<tr id="TechniqueRuling_validToShape"><td>valid to<br><code class="muted">TechniqueRuling_validToShape</code></td><td><a href="#validTo"><code>judo:validTo</code></a></td><td><a href="http://www.w3.org/2001/XMLSchema#date"><code>xsd:date</code></a></td><td>0 to 1</td><td>The last day the ruling applies. Empty while it is still in force.</td></tr>
+</table></div>
+</main>
+</body>
+</html>
